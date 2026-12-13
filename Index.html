@@ -327,6 +327,7 @@
             display: grid;
             grid-template-columns: 1fr 1.3fr;
             max-height: 90vh;
+            margin: auto;'
         }
 
         .contact-modal.open .contact-modal-content {
@@ -1427,8 +1428,7 @@
         /* ============================================
            RESPONSIVE BREAKPOINTS
            ============================================ */
-
-        @media (min-width: 320px) {
+@media (min-width: 320px) {
             section { padding: 3rem 4%; }
             .nav-links {
                 position: fixed; top: 65px; left: 0; right: 0;
@@ -1443,12 +1443,56 @@
             .menu-toggle { display: block; }
             .hero-buttons { flex-direction: column; align-items: center; }
             .cta-btn { width: 100%; max-width: 280px; justify-content: center; }
-            .contact-modal-content { grid-template-columns: 1fr; max-height: 95vh; }
-            .contact-modal-sidebar { padding: 2rem 1.5rem; text-align: center; }
-            .contact-modal-sidebar .contact-info-item { justify-content: center; }
-            .contact-modal-sidebar .social-links { justify-content: center; }
-            .contact-form-wrapper { padding: 1.5rem; }
-            .form-row { grid-template-columns: 1fr; }
+            
+            /* --- UPDATED MOBILE CONTACT MODAL RULES --- */
+            .contact-modal {
+                align-items: flex-start; /* Allows the modal to start from the top and scroll down */
+                padding: 1rem 0.5rem; /* Tighter padding so it fits better */
+            }
+            
+            .contact-modal-content { 
+                grid-template-columns: 1fr; 
+                max-height: none; /* Removes the height restriction */
+                overflow: visible; /* Lets the parent .contact-modal handle the scrolling */
+                margin-top: 2rem;
+                margin-bottom: 2rem;
+            }
+            
+            .contact-modal-sidebar { 
+                padding: 2rem 1.5rem; 
+                text-align: center; 
+                overflow-y: visible; /* Removes internal scroll */
+            }
+            
+            .contact-modal-sidebar .contact-info-item { 
+                justify-content: center; 
+            }
+            
+            .contact-modal-sidebar .social-links { 
+                justify-content: center; 
+            }
+            
+            .contact-form-wrapper { 
+                padding: 1.5rem; 
+                overflow-y: visible; /* Removes internal scroll */
+            }
+            
+            .form-row { 
+                grid-template-columns: 1fr; 
+            }
+
+            /* Keeps the close button visible on screen while the user scrolls the long form */
+            .contact-modal-close {
+                position: fixed;
+                top: 1.5rem;
+                right: 1.5rem;
+                background: var(--rose-gold);
+                color: white;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+                z-index: 10000;
+            }
+            /* ------------------------------------------ */
+
             .modal-content { grid-template-columns: 1fr; max-height: 95vh; overflow-y: auto; }
             .modal-image { height: 30vh; padding: 1rem; }
             .modal-details { padding: 1.5rem; }
@@ -1457,6 +1501,7 @@
             .product-actions { flex-direction: column; }
             .btn-action { width: 100%; }
         }
+
 
         @media (min-width: 375px) {
             .hero h1 { font-size: 3rem; }
