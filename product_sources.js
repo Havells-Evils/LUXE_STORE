@@ -9,9 +9,7 @@
    ========================================================= */
 
 const PRODUCT_SOURCES = [
-  '12122026.json',
-  '14122026.json',
-  '17122026.json'
+  'archive_2026-12-15_20-38-56'
   // 'products4.json',
   // 'products5.json',
   // ... add as many as you need (keep the trailing comma off the last entry)
